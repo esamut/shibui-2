@@ -3,21 +3,23 @@
     <h1>{{ .Title }}</h1>
   {{ end }}
 
-   {{ if not .Date.IsZero }}
-   <div class="time">   
-     {{ partial "date.html" .Date }}
-     {{ $showReadingTime := .Params.showreadingtime | default site.Params.showreadingtime | default true }}
-     {{ if and $showReadingTime .ReadingTime }}
-       <span class="reading-time"> · {{ .ReadingTime }} min read</span>
-     {{ end }}
-     {{ $showLastMod := .Params.showlastmod | default site.Params.showlastmod | default false }}
-     {{ if and $showLastMod .Lastmod }}
-       {{ if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}
-         <span class="lastmod"> · Last updated: {{ .Lastmod.Format "2006-01-02" }}</span>
-       {{ end }}
-     {{ end }}
-   </div>
-   {{ end }}
+  {{ if or (not .Date.IsZero) .IsTranslated }}
+  <div class="time">
+    {{ if not .Date.IsZero }}
+      {{ partial "date.html" .Date }}
+
+      {{ if (.Params.showreadingtime | default true) }}
+        <span class="reading-time">
+          · {{ .ReadingTime }} min read
+        </span>
+      {{ end }}
+
+      {{ if .IsTranslated }} · {{ end }}
+    {{ end }}
+
+    {{ partial "langswitch.html" . }}
+  </div>
+  {{ end }}
 
   {{/* Table of Contents */}}
   {{ $hasToC := .Params.toc | default true }}
