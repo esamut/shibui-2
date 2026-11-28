@@ -1,6 +1,11 @@
 {{ $path := .Get 0 }}
+{{ $page := .Page.Site.GetPage $path }}
 
-{{ with .Page.Site.GetPage $path }}
+{{ if not $page }}
+    {{ $page = hugo.Sites.Default.GetPage $path }}
+{{ end }}
+
+{{ with $page }}
     {{ .Content }}
 {{ else }}
     {{ errorf "Could not embed page %q" $path }}
