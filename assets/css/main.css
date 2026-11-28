@@ -277,7 +277,12 @@ h5 > code {
 }
 
 .terms-list {
-  padding-bottom: var(--spacing-base);
+  margin-top: var(--spacing-lg);
+  padding-bottom: 0.5em;
+}
+
+.terms-list ~ .terminal-nav {
+  margin-top: var(--spacing-xs);
 }
 
 .terms-list ul {
