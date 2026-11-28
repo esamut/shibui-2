@@ -2,7 +2,6 @@
   {{ if (.Params.showtitle | default true) }}
     <h1>{{ .Title }}</h1>
   {{ end }}
-  {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
 
    {{ if not .Date.IsZero }}
    <div class="time">   
@@ -34,6 +33,9 @@
 
   <!-- Content -->
   {{ .Content }}
+
+  <!-- Tags -->
+  {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
 
   <!-- Comments block -->
   {{ if and .Content (default true (default .Site.Params.comments
