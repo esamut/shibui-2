@@ -676,7 +676,7 @@ details[open] > .toc-title::before {
 
 .time {
   margin-top: 0;
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
 }
 
 .reading-time,
