@@ -10,7 +10,7 @@
 
       {{ if (.Params.showreadingtime | default true) }}
         <span class="reading-time">
-          · {{ .ReadingTime }} min read
+          · {{ i18n "reading_time" .ReadingTime }}
         </span>
       {{ end }}
 
